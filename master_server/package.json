@@ -1,0 +1,28 @@
+{
+  "name": "master_server",
+  "version": "0.1.0",
+  "description": "lab management system",
+  "keywords": [
+    "typescript",
+    "zod",
+    "prisma",
+    "postgresql"
+  ],
+  "license": "MIT",
+  "author": "Ayush",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "postinstall": "prisma skills sync || exit 0"
+  },
+  "dependencies": {
+    "zod": "^4.5.4"
+  },
+  "devDependencies": {
+    "@types/node": "^26.4.0",
+    "prisma": "^6.12.0",
+    "tsx": "^4.23.13",
+    "typescript": "^5.9.3"
+  }
+}

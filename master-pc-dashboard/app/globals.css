@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    @apply bg-paper text-ink bg-grid bg-fixed;
+    background-size: 28px 28px;
+  }
+}
+
+@layer components {
+  /* Panel with crosshair corner marks — the signature device of this UI */
+  .panel {
+    @apply relative bg-panel border border-line-strong p-5 mb-5;
+  }
+  .panel-corner {
+    content: "";
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    pointer-events: none;
+  }
+  .panel-corner-tl {
+    @apply panel-corner;
+    top: -1px;
+    left: -1px;
+    border-top: 1.5px solid theme("colors.ink");
+    border-left: 1.5px solid theme("colors.ink");
+  }
+  .panel-corner-tr {
+    @apply panel-corner;
+    top: -1px;
+    right: -1px;
+    border-top: 1.5px solid theme("colors.ink");
+    border-right: 1.5px solid theme("colors.ink");
+  }
+  .panel-corner-br {
+    @apply panel-corner;
+    bottom: -1px;
+    right: -1px;
+    border-bottom: 1.5px solid theme("colors.ink");
+    border-right: 1.5px solid theme("colors.ink");
+  }
+  .panel-corner-bl {
+    @apply panel-corner;
+    bottom: -1px;
+    left: -1px;
+    border-bottom: 1.5px solid theme("colors.ink");
+    border-left: 1.5px solid theme("colors.ink");
+  }
+
+  /* Toggle switch used in Tile Control */
+  .toggle-track {
+    @apply relative w-10 h-[22px] border-[1.5px] border-ink bg-panel cursor-pointer flex-shrink-0 transition-colors;
+  }
+  .toggle-track.is-on {
+    @apply bg-accent border-accent;
+  }
+  .toggle-knob {
+    @apply absolute top-0.5 left-0.5 w-3.5 h-3.5 bg-ink transition-all duration-150 ease-out;
+  }
+  .toggle-track.is-on .toggle-knob {
+    left: 20px;
+    @apply bg-white;
+  }
+
+  /* Progress bar used in Software Push */
+  .progress-track {
+    @apply w-40 h-1.5 bg-line relative overflow-hidden flex-shrink-0;
+  }
+  .progress-bar {
+    @apply h-full bg-accent transition-[width] duration-200 ease-linear;
+  }
+}
