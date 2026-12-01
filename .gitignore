@@ -1,10 +1,29 @@
-# Python-generated files
-__pycache__/
-*.py[oc]
-build/
-dist/
-wheels/
-*.egg-info
+# Go
+backend-go/gen/
+backend-go/bin/
 
-# Virtual environments
-.venv
+# Node / Vite
+admin-vite/node_modules/
+admin-vite/dist/
+admin-vite/.vite/
+admin-vite/*.tsbuildinfo
+admin-vite/vite.config.js
+admin-vite/vite.config.d.ts
+
+# .NET
+client-dotnet/**/bin/
+client-dotnet/**/obj/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# PostgreSQL local data
+docker/postgres-data/
+
+# Development certificates and private keys
+certs/
+
+# Provisioning ZIPs contain workstation private keys
+/student pc bundles/

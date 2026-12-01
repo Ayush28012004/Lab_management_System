@@ -1,0 +1,132 @@
+syntax = "proto3";
+
+package lab.v1;
+
+option go_package = "labmanagement/backend-go/gen/lab/v1;labv1";
+
+message Empty {}
+
+message Credentials {
+  string student_id = 1;
+  string password = 2;
+}
+
+message Student {
+  string id = 1;
+  string student_id = 2;
+  string full_name = 3;
+  bool active = 4;
+  string role = 5;
+}
+
+message Workstation {
+  string id = 1;
+  string hostname = 2;
+  string ip_address = 3;
+  string operating_system = 4;
+  string status = 5;
+  string assigned_student_id = 6;
+  string active_application = 7;
+  uint32 cpu_percent = 8;
+  uint32 memory_percent = 9;
+  int64 last_heartbeat_unix = 10;
+  string shell_state = 11;
+  int64 shell_state_changed_unix = 12;
+}
+
+message Tool {
+  string id = 1;
+  string display_name = 2;
+  string launch_command = 3;
+  string install_command = 4;
+  bool activated = 5;
+}
+
+message LoginRequest {
+  Credentials credentials = 1;
+  string workstation_hostname = 2;
+}
+
+message LoginResponse {
+  string session_id = 1;
+  Student student = 2;
+  repeated Tool tools = 3;
+}
+
+message CreateStudentRequest {
+  string admin_session_id = 1;
+  string student_id = 2;
+  string full_name = 3;
+  string password = 4;
+}
+
+message RestorePcRequest {
+  string admin_session_id = 1;
+  string workstation_hostname = 2;
+}
+
+message Heartbeat {
+  string workstation_id = 1;
+  string hostname = 2;
+  string ip_address = 3;
+  string operating_system = 4;
+  string status = 5;
+  string student_id = 6;
+  string active_application = 7;
+  uint32 cpu_percent = 8;
+  uint32 memory_percent = 9;
+  string shell_state = 10;
+}
+
+message WorkstationShellState {
+  string hostname = 1;
+  string state = 2;
+  string student_id = 3;
+}
+
+message TeacherShellExitRequest {
+  Credentials credentials = 1;
+  string workstation_hostname = 2;
+}
+
+message StudentLogoutRequest {
+  string session_id = 1;
+  string workstation_hostname = 2;
+}
+
+message AdminCommand {
+  string workstation_id = 1;
+  enum Type {
+    TYPE_UNSPECIFIED = 0;
+    LOCK = 1;
+    UNLOCK = 2;
+    LOGOUT = 3;
+    REBOOT = 4;
+    SHUTDOWN = 5;
+    INSTALL = 6;
+    RESTORE_WINDOWS_SHELL = 7;
+    BLOCK_INTERNET = 8;
+    UNBLOCK_INTERNET = 9;
+    FULL_UNINSTALL = 10;
+  }
+  Type type = 2;
+  string tool_id = 3;
+}
+
+service LabControl {
+  rpc Login(LoginRequest) returns (LoginResponse);
+  rpc Logout(StudentLogoutRequest) returns (Empty);
+  rpc ReportWorkstationShellState(WorkstationShellState) returns (Empty);
+  rpc AuthorizeTeacherShellExit(TeacherShellExitRequest) returns (Empty);
+  rpc StreamWorkstation(Heartbeat) returns (stream AdminCommand);
+  rpc ConnectWorkstation(stream Heartbeat) returns (stream AdminCommand);
+  rpc ReportHeartbeat(Heartbeat) returns (Empty);
+  rpc CreateStudent(CreateStudentRequest) returns (Student);
+  rpc ResetStudentPassword(Credentials) returns (Empty);
+  rpc DeleteStudent(Student) returns (Empty);
+  rpc ListWorkstations(Empty) returns (stream Workstation);
+  rpc ListTools(Empty) returns (stream Tool);
+  rpc SetToolActivated(Tool) returns (Tool);
+  rpc PushInstall(AdminCommand) returns (Empty);
+  rpc RestoreWindowsShell(RestorePcRequest) returns (Empty);
+}
